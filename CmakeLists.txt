@@ -1,0 +1,35 @@
+# CMake 最低版本要求
+cmake_minimum_required(VERSION 3.20)
+
+# 项目名称和版本
+project(NoiseGeneratorCpp VERSION 1.0)
+
+# 推荐的 C++ 标准
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# 第 1 步：以现代化的方式找到所有我们需要的包
+# 使用 CONFIG 模式能更精确地使用 vcpkg 提供的配置
+find_package(glfw3 CONFIG REQUIRED)
+find_package(glad CONFIG REQUIRED)
+find_package(imgui CONFIG REQUIRED)
+find_package(Stb REQUIRED)
+find_package(tinyexr CONFIG REQUIRED)
+
+# 第 2 步：创建我们的程序目标，并告知源文件位置
+add_executable(${PROJECT_NAME}
+    src/main.cpp
+)
+
+# 包含 vcpkg 提供的头文件目录，确保 #include 能正常工作
+# 实际上，在使用导入目标时，这一行通常不是必需的，因为目标自带了这些信息，但保留也无害
+target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_BINARY_DIR})
+
+
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    glfw
+    glad::glad
+    imgui::imgui
+    unofficial::tinyexr::tinyexr
+)
+target_include_directories(${PROJECT_NAME} PRIVATE ${Stb_INCLUDE_DIR})

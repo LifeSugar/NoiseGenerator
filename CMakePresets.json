@@ -1,0 +1,22 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "windows-vcpkg-x64",
+      "displayName": "Windows x64 (vcpkg)", 
+      "description": "使用 vcpkg 工具链为 64 位 Windows 配置",
+      "generator": "Visual Studio 17 2022",
+      
+
+      "architecture": "x64", 
+
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": {
+          "type": "FILEPATH",
+          "value": "D:/GSA/vcpkg/scripts/buildsystems/vcpkg.cmake"
+        }
+      }
+    }
+  ]
+}

@@ -15,10 +15,21 @@ find_package(glad CONFIG REQUIRED)
 find_package(imgui CONFIG REQUIRED)
 find_package(Stb REQUIRED)
 find_package(tinyexr CONFIG REQUIRED)
+find_package(glm CONFIG REQUIRED)
 
 # 第 2 步：创建我们的程序目标，并告知源文件位置
 add_executable(${PROJECT_NAME}
     src/main.cpp
+)
+
+#file(COPY "${CMAKE_SOURCE_DIR}/image/container.jpg" DESTINATION ${CMAKE_BINARY_DIR})
+
+add_custom_command(
+    TARGET ${PROJECT_NAME} POST_BUILD 
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different 
+        "${CMAKE_SOURCE_DIR}/image/container.jpg"  
+        "$<TARGET_FILE_DIR:${PROJECT_NAME}>"    
+    COMMENT "Copying resources to executable directory"
 )
 
 # 包含 vcpkg 提供的头文件目录，确保 #include 能正常工作
@@ -29,6 +40,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_BINARY_DIR})
 target_link_libraries(${PROJECT_NAME} PRIVATE
     glfw
     glad::glad
+    glm::glm
     imgui::imgui
     unofficial::tinyexr::tinyexr
 )

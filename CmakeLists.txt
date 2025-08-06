@@ -24,17 +24,36 @@ add_executable(${PROJECT_NAME}
 
 #file(COPY "${CMAKE_SOURCE_DIR}/image/container.jpg" DESTINATION ${CMAKE_BINARY_DIR})
 
+# add_custom_command(
+#     TARGET ${PROJECT_NAME} POST_BUILD 
+#     COMMAND ${CMAKE_COMMAND} -E copy_if_different 
+#         "${CMAKE_SOURCE_DIR}/image/container.jpg"  
+#         "$<TARGET_FILE_DIR:${PROJECT_NAME}>"    
+#     COMMENT "Copying resources to executable directory"
+# )
+
+# --- 复制 assets 文件夹 ---
 add_custom_command(
-    TARGET ${PROJECT_NAME} POST_BUILD 
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different 
-        "${CMAKE_SOURCE_DIR}/image/container.jpg"  
-        "$<TARGET_FILE_DIR:${PROJECT_NAME}>"    
-    COMMENT "Copying resources to executable directory"
+    TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_SOURCE_DIR}/assets"
+            # 使用生成器表达式获取可执行文件的确切目录
+            "$<TARGET_FILE_DIR:${PROJECT_NAME}>/assets"
+    COMMENT "Copying assets to executable directory..."
 )
 
-# 包含 vcpkg 提供的头文件目录，确保 #include 能正常工作
-# 实际上，在使用导入目标时，这一行通常不是必需的，因为目标自带了这些信息，但保留也无害
-target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_BINARY_DIR})
+# --- 复制 shaders 文件夹 ---
+add_custom_command(
+    TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_SOURCE_DIR}/shaders"
+            "$<TARGET_FILE_DIR:${PROJECT_NAME}>/shaders"
+    COMMENT "Copying shaders to executable directory..."
+)
+
+
+# add_dependencies(${PROJECT_NAME} copy_assets copy_shaders)
+
 
 
 target_link_libraries(${PROJECT_NAME} PRIVATE

@@ -1,4 +1,4 @@
-#include <glad/glad.h>
+﻿#include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
 #define STB_IMAGE_IMPLEMENTATION
@@ -9,6 +9,7 @@
 #include <glm/gtc/type_ptr.hpp>
 
 #include <iostream>
+#include <filesystem>
 
 // 函数声明
 void framebuffer_size_callback(GLFWwindow *window, int width, int height);
@@ -63,6 +64,8 @@ const char *fragmentShaderSource = R"glsl(
 
 int main()
 {
+
+    std::cout << "Current working directory: " << std::filesystem::current_path() << std::endl;
     // --- 初始化GLFW和窗口 ---
     glfwInit();
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -98,7 +101,7 @@ int main()
     GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
     glShaderSource(vertexShader, 1, &vertexShaderSource, NULL);
     glCompileShader(vertexShader);
-    // ... (此处省略错误检查代码) ...
+    
 
     // Fragment Shader
     GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
@@ -193,7 +196,7 @@ int main()
 
     int width, height, nrChannels;
     stbi_set_flip_vertically_on_load(true); // 加载图片时翻转y轴
-    unsigned char *data = stbi_load("container.jpg", &width, &height, &nrChannels, 0);
+    unsigned char *data = stbi_load("assets/images/container.jpg", &width, &height, &nrChannels, 0);
     if (data)
     {
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
